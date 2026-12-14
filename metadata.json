@@ -1,0 +1,6 @@
+{
+  "name": "PROLUXIA Cameroun",
+  "description": "Résidences de prestige, mobilité avec chauffeur VIP et conciergerie privée au Cameroun (Yaoundé, Douala, Kribi).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

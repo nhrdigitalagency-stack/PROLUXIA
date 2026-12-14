@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://proluxia-cm.com/sitemap.xml
