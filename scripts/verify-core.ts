@@ -1,9 +1,12 @@
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
 import { siteConfig, WHATSAPP_NUMBER } from '../src/config/site';
 import { careerOpenings } from '../src/data/careers';
 import { getVisibleConciergeServices } from '../src/data/concierge';
 import { faqItems } from '../src/data/faq';
 import { getJournalArticleBySlug, journalArticles } from '../src/data/journal';
+import { mediaRegistry } from '../src/data/media';
 import { prestigeNeighborhoods } from '../src/data/neighborhoods';
 import { getVisibleResidences } from '../src/data/residences';
 import { clientTestimonials, qualityStandardBadges } from '../src/data/testimonials';
@@ -224,5 +227,13 @@ assert.ok(
   clientTestimonials.every((t) => t.isPlaceholder === true),
   'Sample testimonials must remain explicitly marked as provisional placeholders until verified client reviews are added'
 );
+
+// 8. Public image assets exist on disk
+for (const [key, asset] of Object.entries(mediaRegistry)) {
+  assert.ok(asset.src.startsWith('/images/'), `Expected /images/ path for ${key}`);
+  const filePath = path.resolve(process.cwd(), 'public', asset.src.replace(/^\//, ''));
+  assert.ok(fs.existsSync(filePath), `Missing public image file for ${key}: ${filePath}`);
+  assert.ok(fs.statSync(filePath).size > 10000, `Empty or invalid image file for ${key}`);
+}
 
 console.log('ALL_CORE_UNIT_TESTS_PASSED');

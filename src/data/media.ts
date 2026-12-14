@@ -2,7 +2,7 @@ import type { MediaAsset } from '../types';
 
 export const mediaRegistry = {
   heroArrival: {
-    src: '/src/assets/images/hero_proluxia_arrival_1797244537691.jpg',
+    src: '/images/hero_proluxia_arrival_1797244537691.jpg',
     alt: {
       fr: 'SUV noir avec chauffeur en costume accueillant un client devant une résidence contemporaine au Cameroun',
       en: 'Obsidian black SUV with tailored chauffeur waiting outside a contemporary villa at dusk',
@@ -15,7 +15,7 @@ export const mediaRegistry = {
   } satisfies MediaAsset,
 
   residenceNandi: {
-    src: '/src/assets/images/residence_nandi_villa_1797244533876.jpg',
+    src: '/images/residence_nandi_villa_1797244533876.jpg',
     alt: {
       fr: 'Villa contemporaine sécurisée avec piscine profonde éclairée au crépuscule',
       en: 'High-standing modern villa with illuminated deep swimming pool at twilight',
@@ -28,7 +28,7 @@ export const mediaRegistry = {
   } satisfies MediaAsset,
 
   residenceMoliere: {
-    src: '/src/assets/images/residence_moliere_suite_1797244534832.jpg',
+    src: '/images/residence_moliere_suite_1797244534832.jpg',
     alt: {
       fr: 'Salon d’appartement de prestige en ivoire, bois de noyer et laiton baigné de lumière naturelle',
       en: 'Minimalist luxury apartment living room in warm ivory plaster and walnut timber',
@@ -41,7 +41,7 @@ export const mediaRegistry = {
   } satisfies MediaAsset,
 
   residenceEden: {
-    src: '/src/assets/images/residence_eden_douala_1797244539687.jpg',
+    src: '/images/residence_eden_douala_1797244539687.jpg',
     alt: {
       fr: 'Suite exécutive contemporaine avec salon privé et chambre lumineuse',
       en: 'Contemporary executive suite lounge and bedroom with soft warm lighting',
@@ -54,7 +54,7 @@ export const mediaRegistry = {
   } satisfies MediaAsset,
 
   vehicleFleet: {
-    src: '/src/assets/images/vehicle_vip_suv_sedan_1797244535378.jpg',
+    src: '/images/vehicle_vip_suv_sedan_1797244535378.jpg',
     alt: {
       fr: 'SUV de prestige et berline exécutive noirs stationnés sur un parvis en travertin',
       en: 'Black luxury SUV and executive sedan parked on travertine stone courtyard at golden hour',
@@ -67,7 +67,7 @@ export const mediaRegistry = {
   } satisfies MediaAsset,
 
   conciergeTable: {
-    src: '/src/assets/images/concierge_hospitality_table_1797244537722.jpg',
+    src: '/images/concierge_hospitality_table_1797244537722.jpg',
     alt: {
       fr: 'Console d’accueil en marbre sombre avec plateau en laiton, porte-documents en cuir et orchidée blanche',
       en: 'Dark marble foyer console with brass tray, leather portfolio, and white orchid',

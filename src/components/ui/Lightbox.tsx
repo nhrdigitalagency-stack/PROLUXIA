@@ -323,7 +323,6 @@ export function Lightbox({
           <img
             src={current.src}
             alt={pick(current.alt)}
-            referrerPolicy="no-referrer"
             draggable={false}
             onClick={() => {
               if (!isZoomed) setZoom(1.75);
@@ -402,7 +401,6 @@ export function Lightbox({
                   <img
                     src={img.src}
                     alt={pick(img.alt)}
-                    referrerPolicy="no-referrer"
                     className="h-full w-full object-cover"
                   />
                 </button>

@@ -235,7 +235,6 @@ export function ResidenceDetailPage() {
                 <img
                   src={img.src}
                   alt={pick(img.alt)}
-                  referrerPolicy="no-referrer"
                   className="h-10 w-14 object-cover"
                 />
                 <span className="max-w-[140px] truncate text-[11px] font-medium text-[#141414] group-hover:text-[#8C7343]">

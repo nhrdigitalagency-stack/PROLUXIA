@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useLanguage } from '../../hooks/useLanguage';
 import type { MediaAsset } from '../../types';
 
@@ -22,6 +22,10 @@ export function SafeImage({
   const { pick, t } = useLanguage();
   const [hasError, setHasError] = useState(false);
 
+  useEffect(() => {
+    setHasError(false);
+  }, [asset.src]);
+
   return (
     <div
       className={`relative overflow-hidden bg-[#141414] ${aspectClassName} ${className}`}
@@ -32,9 +36,8 @@ export function SafeImage({
           alt={pick(asset.alt)}
           loading={priority ? 'eager' : 'lazy'}
           decoding={priority ? 'sync' : 'async'}
-          referrerPolicy="no-referrer"
           onError={() => setHasError(true)}
-          className={`h-full w-full object-cover transition-transform duration-700 ease-out ${
+          className={`block h-full w-full object-cover transition-transform duration-700 ease-out ${
             hoverZoom ? 'group-hover:scale-[1.03]' : ''
           }`}
         />

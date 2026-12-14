@@ -189,10 +189,9 @@ export function HeroShowcase() {
                 }}
                 src={slide.image}
                 alt={pick(slide.alt)}
-                loading={index === 0 ? 'eager' : 'lazy'}
+                loading="eager"
                 decoding={index === 0 ? 'sync' : 'async'}
-                referrerPolicy="no-referrer"
-                className="h-full w-full object-cover object-center will-change-transform"
+                className="block h-full w-full object-cover object-center will-change-transform"
               />
             </div>
           );
@@ -201,11 +200,11 @@ export function HeroShowcase() {
         {/* Editorial obsidian vignette scrim */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 z-[1] bg-gradient-to-t from-[#141414] via-[#141414]/60 to-[#141414]/45"
+          className="absolute inset-0 z-[1] bg-gradient-to-t from-[#141414]/88 via-[#141414]/35 to-[#141414]/25"
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 z-[1] bg-gradient-to-r from-[#141414]/75 via-transparent to-[#141414]/25"
+          className="absolute inset-0 z-[1] bg-gradient-to-r from-[#141414]/65 via-transparent to-[#141414]/15"
         />
       </div>
 

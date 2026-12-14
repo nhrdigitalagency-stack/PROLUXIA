@@ -250,7 +250,7 @@ export function HomePage() {
               <div className="h-full border border-[#E8E2D9] bg-[#FFFFFF] p-3">
                 <SafeImage
                   asset={mediaRegistry.vehicleFleet}
-                  aspectClassName="aspect-[4/3] lg:h-full lg:aspect-auto"
+                  aspectClassName="aspect-[4/3] lg:h-full lg:min-h-[440px] lg:aspect-auto"
                   showDemoBadge
                 />
               </div>
@@ -267,7 +267,7 @@ export function HomePage() {
               <div className="h-full border border-[#E8E2D9] bg-[#FAF9F6] p-3">
                 <SafeImage
                   asset={mediaRegistry.conciergeTable}
-                  aspectClassName="aspect-[4/3] lg:h-full lg:aspect-auto"
+                  aspectClassName="aspect-[4/3] lg:h-full lg:min-h-[440px] lg:aspect-auto"
                   showDemoBadge
                 />
               </div>
