@@ -2,12 +2,13 @@
 
 @layer base {
   :root {
-    --color-obsidian: #141414;
-    --color-ivory: #FAF9F6;
-    --color-champagne: #B59A68;
-    --color-champagne-deep: #8C7343;
-    --color-stone: #E8E2D9;
-    --color-muted: #66635E;
+    --color-obsidian: #0B0B0B;
+    --color-ivory: #FFFFFF;
+    --color-alabaster: #F5F4F0;
+    --color-champagne: #B89B5E;
+    --color-champagne-deep: #856B3A;
+    --color-stone: #E5E3DD;
+    --color-muted: #666460;
     --color-white: #FFFFFF;
     --color-whatsapp: #25D366;
     --font-display: "Cormorant Garamond", Georgia, serif;
@@ -23,6 +24,8 @@
   }
 
   body {
+    background-color: var(--color-ivory);
+    color: var(--color-obsidian);
     overflow-x: clip;
     font-feature-settings: "kern" 1, "liga" 1;
   }

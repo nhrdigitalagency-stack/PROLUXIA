@@ -13,10 +13,10 @@ export function Layout() {
   }, [pathname]);
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#FAF9F6] text-[#141414]">
+    <div className="flex min-h-screen flex-col bg-[#FFFFFF] text-[#0B0B0B]">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-[#141414] focus:px-4 focus:py-2 focus:text-sm focus:text-[#FAF9F6]"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-[#0B0B0B] focus:px-4 focus:py-2 focus:text-sm focus:text-[#FFFFFF]"
       >
         Aller au contenu principal
       </a>

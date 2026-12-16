@@ -219,24 +219,24 @@ export function QuickBookingModule() {
   };
 
   const inputClass =
-    'mt-1.5 w-full min-h-[44px] border border-[#E8E2D9] bg-[#FAF9F6] px-3.5 py-2.5 text-sm text-[#141414] transition-colors focus:border-[#B59A68] focus:bg-[#FFFFFF] focus:outline-none';
-  const labelClass = 'block text-xs font-semibold tracking-wide text-[#141414] uppercase';
+    'mt-1.5 w-full min-h-[44px] border border-[#E5E3DD] bg-[#F5F4F0] px-3.5 py-2.5 text-sm text-[#0B0B0B] transition-colors focus:border-[#0B0B0B] focus:bg-[#FFFFFF] focus:outline-none';
+  const labelClass = 'block text-[11px] font-semibold tracking-[0.14em] text-[#0B0B0B] uppercase';
 
   return (
     <section
       aria-labelledby="quick-booking-heading"
-      className="relative z-20 mx-auto -mt-12 max-w-[1200px] px-4 sm:-mt-16 sm:px-8"
+      className="mx-auto max-w-[1240px] px-4 pb-12 sm:px-8"
     >
-      <div className="border border-[#E8E2D9] bg-[#FFFFFF] p-6 shadow-[0_16px_40px_rgba(20,20,20,0.06)] sm:p-8 lg:p-10">
-        <div className="flex flex-col justify-between gap-6 border-b border-[#E8E2D9] pb-6 lg:flex-row lg:items-end">
+      <div className="border border-[#E5E3DD] bg-[#FFFFFF] p-6 sm:p-8 lg:p-10">
+        <div className="flex flex-col justify-between gap-6 border-b border-[#E5E3DD] pb-6 lg:flex-row lg:items-end">
           <div>
             <h2
               id="quick-booking-heading"
-              className="font-display text-2xl font-medium text-[#141414] sm:text-3xl"
+              className="font-display text-2xl font-normal text-[#0B0B0B] sm:text-3xl"
             >
               {t.quickBooking.title}
             </h2>
-            <p className="mt-1.5 text-sm text-[#5C5A56]">{t.quickBooking.subtitle}</p>
+            <p className="mt-1.5 text-sm text-[#4A4A48]">{t.quickBooking.subtitle}</p>
           </div>
 
           <div className="flex flex-col items-start gap-3 sm:items-end">
@@ -244,7 +244,7 @@ export function QuickBookingModule() {
             <div
               role="tablist"
               aria-label={t.quickBooking.title}
-              className="grid grid-cols-3 border border-[#E8E2D9] bg-[#FAF9F6] p-1"
+              className="grid grid-cols-3 border border-[#E5E3DD] bg-[#F5F4F0] p-1"
             >
             {(['residence', 'vehicle', 'concierge'] as ServiceType[]).map((tab) => {
               const selected = activeTab === tab;
@@ -255,10 +255,10 @@ export function QuickBookingModule() {
                   role="tab"
                   aria-selected={selected}
                   onClick={() => switchTab(tab)}
-                  className={`min-h-[40px] cursor-pointer px-4 py-2 text-xs font-semibold tracking-wider uppercase whitespace-nowrap transition-colors ${
+                  className={`min-h-[40px] cursor-pointer px-4 py-2 text-[11px] font-semibold tracking-[0.16em] uppercase whitespace-nowrap transition-colors ${
                     selected
-                      ? 'bg-[#141414] text-[#FAF9F6]'
-                      : 'text-[#5C5A56] hover:text-[#141414]'
+                      ? 'bg-[#0B0B0B] text-[#FFFFFF]'
+                      : 'text-[#4A4A48] hover:text-[#0B0B0B]'
                   }`}
                 >
                   {t.quickBooking.tabs[tab]}
@@ -591,7 +591,7 @@ export function QuickBookingModule() {
             <div className={activeTab === 'concierge' ? 'lg:col-span-8 flex justify-end' : 'lg:col-span-3'}>
               <button
                 type="submit"
-                className="inline-flex min-h-[46px] w-full cursor-pointer items-center justify-center gap-2.5 bg-[#141414] px-6 py-3 text-xs font-semibold tracking-wider text-[#FAF9F6] uppercase whitespace-nowrap transition-colors hover:bg-[#8C7343]"
+                className="inline-flex min-h-[46px] w-full cursor-pointer items-center justify-center gap-2.5 border border-[#0B0B0B] bg-[#0B0B0B] px-6 py-3 text-[11px] font-semibold tracking-[0.18em] text-[#FFFFFF] uppercase whitespace-nowrap transition-colors hover:bg-transparent hover:text-[#0B0B0B]"
               >
                 <WhatsAppIcon className="h-4 w-4 text-[#25D366]" />
                 <span>{t.quickBooking.submit}</span>

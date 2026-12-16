@@ -95,27 +95,27 @@ export function HeroCanvas() {
     scene.add(architecturalGroup);
 
     // Primary champagne-gold architectural orbital arc
-    const outerRingGeo = new THREE.TorusGeometry(2.65, 0.008, 12, 140);
+    const outerRingGeo = new THREE.TorusGeometry(2.85, 0.007, 12, 140);
     const outerRingMat = new THREE.MeshBasicMaterial({
-      color: 0xb59a68,
+      color: 0xb89b5e,
       transparent: true,
-      opacity: 0.24,
+      opacity: 0.2,
     });
     const outerRing = new THREE.Mesh(outerRingGeo, outerRingMat);
-    outerRing.position.set(1.65, 0.2, -1.2);
-    outerRing.rotation.set(1.18, 0.32, 0.4);
+    outerRing.position.set(0, 0.1, -1.5);
+    outerRing.rotation.set(1.18, 0.22, 0.4);
     architecturalGroup.add(outerRing);
 
     // Secondary delicate inner ellipse ring
-    const innerRingGeo = new THREE.TorusGeometry(1.9, 0.006, 10, 110);
+    const innerRingGeo = new THREE.TorusGeometry(2.05, 0.005, 10, 110);
     const innerRingMat = new THREE.MeshBasicMaterial({
-      color: 0xe8e2d9,
+      color: 0xffffff,
       transparent: true,
-      opacity: 0.14,
+      opacity: 0.12,
     });
     const innerRing = new THREE.Mesh(innerRingGeo, innerRingMat);
-    innerRing.position.set(1.65, 0.2, -1.2);
-    innerRing.rotation.set(-0.95, 0.55, 0.1);
+    innerRing.position.set(0, 0.1, -1.5);
+    innerRing.rotation.set(-0.95, 0.45, 0.1);
     architecturalGroup.add(innerRing);
 
     // Subtle champagne light motes
@@ -126,7 +126,7 @@ export function HeroCanvas() {
 
     for (let i = 0; i < particleCount; i++) {
       const i3 = i * 3;
-      const x = (Math.random() - 0.35) * 11.5;
+      const x = (Math.random() - 0.5) * 12.0;
       const y = (Math.random() - 0.5) * 6.2;
       const z = (Math.random() - 0.5) * 4.5 - 0.8;
       positions[i3] = x;
@@ -141,11 +141,11 @@ export function HeroCanvas() {
 
     const spriteTexture = createGlowSpriteTexture();
     const particlesMat = new THREE.PointsMaterial({
-      color: 0xb59a68,
-      size: 0.11,
+      color: 0xb89b5e,
+      size: 0.1,
       map: spriteTexture,
       transparent: true,
-      opacity: 0.58,
+      opacity: 0.45,
       depthWrite: false,
       blending: THREE.AdditiveBlending,
     });
@@ -248,7 +248,7 @@ export function HeroCanvas() {
     <div
       ref={containerRef}
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 z-[2] opacity-85"
+      className="pointer-events-none absolute inset-0 z-[2] opacity-75"
     />
   );
 }

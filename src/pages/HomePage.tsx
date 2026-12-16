@@ -11,6 +11,7 @@ import { SafeImage } from '../components/ui/SafeImage';
 import { WhatsAppIcon } from '../components/whatsapp/WhatsAppIcon';
 import { getVisibleConciergeServices } from '../data/concierge';
 import { faqItems } from '../data/faq';
+import { journalArticles } from '../data/journal';
 import { mediaRegistry } from '../data/media';
 import { getVisibleResidences } from '../data/residences';
 import { getVisibleVehicles } from '../data/vehicles';
@@ -73,27 +74,124 @@ export function HomePage() {
   }, [homeFaqQuery, homeFaqTheme, pick]);
 
   return (
-    <div ref={pageRef}>
-      {/* Section 1 — Hero animé Three.js + Slide & Ken Burns Zoom */}
+    <div ref={pageRef} className="bg-[#FFFFFF] text-[#0B0B0B]">
+      {/* 1. Full-Viewport Quintessentially Cinematic Hero */}
       <HeroShowcase />
 
-      {/* Section 2 — Quick Booking */}
-      <QuickBookingModule />
-
-      {/* Section 3 — Nos trois univers */}
-      <section id="univers" className="mx-auto max-w-[1320px] px-4 py-20 sm:px-8 lg:py-28">
-        <div data-gsap-reveal className="max-w-2xl">
-          <p className="text-xs font-semibold tracking-[0.2em] text-[#8C7343] uppercase">
+      {/* 2. Pure White Editorial Manifesto & Quick Inquiry */}
+      <section className="bg-[#FFFFFF] pt-20 pb-10 sm:pt-24">
+        <div data-gsap-reveal className="mx-auto max-w-3xl px-4 text-center sm:px-8">
+          <p className="text-[11px] font-semibold tracking-[0.26em] text-[#856B3A] uppercase">
             {t.home.universesEyebrow}
           </p>
-          <h2 className="mt-3 font-display text-3xl font-medium text-[#141414] sm:text-5xl">
-            {t.home.universesTitle}
+          <h2 className="mt-4 font-display text-3xl leading-[1.12] font-normal text-[#0B0B0B] sm:text-5xl">
+            {lang === 'fr' ? (
+              <>
+                Une demande. <em className="italic">Un seul interlocuteur.</em>
+              </>
+            ) : (
+              <>
+                One request. <em className="italic">A single point of contact.</em>
+              </>
+            )}
           </h2>
-          <p className="mt-4 text-base leading-relaxed text-[#5C5A56]">
+          <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-[#4A4A48]">
             {t.home.universesDesc}
           </p>
         </div>
+      </section>
 
+      <QuickBookingModule />
+
+      {/* 3. Quintessentially Dual Membership Pillars — Private & Corporate */}
+      <section id="univers" className="mx-auto max-w-[1380px] px-4 py-20 sm:px-8 lg:py-28">
+        <div data-gsap-group="membership-split" className="grid gap-6 lg:grid-cols-2">
+          <article
+            data-gsap-item
+            className="flex flex-col justify-between border border-[#E5E3DD] bg-[#F5F4F0] p-8 sm:p-12"
+          >
+            <div>
+              <p className="text-[11px] font-semibold tracking-[0.24em] text-[#856B3A] uppercase">
+                {lang === 'fr' ? '01 · Adhésion Privée' : '01 · Private Membership'}
+              </p>
+              <h2 className="mt-4 font-display text-3xl font-normal text-[#0B0B0B] sm:text-4xl">
+                {lang === 'fr' ? (
+                  <>
+                    Accompagnement <em className="italic">sur mesure</em>
+                  </>
+                ) : (
+                  <>
+                    Bespoke <em className="italic">private stewardship</em>
+                  </>
+                )}
+              </h2>
+              <p className="mt-4 max-w-lg text-sm leading-relaxed text-[#4A4A48] sm:text-base">
+                {lang === 'fr'
+                  ? 'Un interlocuteur dédié pour vos séjours à Yaoundé, Douala et Kribi : résidences auditées, intendance quotidienne dès 250 000 FCFA / mois et accueil aéroport.'
+                  : 'A dedicated coordinator for your stays in Yaoundé, Douala, and Kribi: audited residences, daily stewardship from 250,000 XAF / month, and airport arrival.'}
+              </p>
+            </div>
+            <div className="mt-9 flex flex-wrap items-center gap-4 border-t border-[#E5E3DD] pt-6">
+              <Link
+                to="/adhesion"
+                className="inline-flex min-h-[44px] items-center gap-2 border border-[#0B0B0B] bg-[#0B0B0B] px-6 py-2.5 text-[11px] font-semibold tracking-[0.18em] text-[#FFFFFF] uppercase transition-colors hover:bg-transparent hover:text-[#0B0B0B]"
+              >
+                <span>{lang === 'fr' ? 'Découvrir l’adhésion' : 'Explore Membership'}</span>
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </Link>
+              <Link
+                to="/services"
+                className="text-xs font-semibold tracking-[0.16em] text-[#0B0B0B] uppercase underline underline-offset-4 hover:text-[#856B3A]"
+              >
+                {t.nav.services}
+              </Link>
+            </div>
+          </article>
+
+          <article
+            data-gsap-item
+            className="flex flex-col justify-between bg-[#0B0B0B] p-8 text-[#FFFFFF] sm:p-12"
+          >
+            <div>
+              <p className="text-[11px] font-semibold tracking-[0.24em] text-[#B89B5E] uppercase">
+                {lang === 'fr' ? '02 · Corporate & Marque blanche' : '02 · Corporate Membership'}
+              </p>
+              <h2 className="mt-4 font-display text-3xl font-normal text-[#FFFFFF] sm:text-4xl">
+                {lang === 'fr' ? (
+                  <>
+                    Délégations, ambassades <em className="italic">&amp; partenaires</em>
+                  </>
+                ) : (
+                  <>
+                    Corporate, embassies <em className="italic">&amp; partners</em>
+                  </>
+                )}
+              </h2>
+              <p className="mt-4 max-w-lg text-sm leading-relaxed text-[#FFFFFF]/75 sm:text-base">
+                {lang === 'fr'
+                  ? 'Coordination multi-véhicules, résidences pour dirigeants, facturation entreprise et prestations discrètes en marque blanche avec espace partenaire B2B.'
+                  : 'Multi-vehicle protocol deployment, executive housing, corporate billing, and discreet white-label delivery backed by a dedicated B2B portal.'}
+              </p>
+            </div>
+            <div className="mt-9 flex flex-wrap items-center gap-4 border-t border-[#FFFFFF]/15 pt-6">
+              <Link
+                to="/corporate"
+                className="inline-flex min-h-[44px] items-center gap-2 border border-[#FFFFFF] px-6 py-2.5 text-[11px] font-semibold tracking-[0.18em] text-[#FFFFFF] uppercase transition-colors hover:bg-[#FFFFFF] hover:text-[#0B0B0B]"
+              >
+                <span>{lang === 'fr' ? 'Programme Corporate' : 'Corporate Program'}</span>
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </Link>
+              <Link
+                to="/connexion"
+                className="text-xs font-semibold tracking-[0.16em] text-[#B89B5E] uppercase underline underline-offset-4 hover:text-[#FFFFFF]"
+              >
+                {lang === 'fr' ? 'Portail Partenaire' : 'Partner Portal'}
+              </Link>
+            </div>
+          </article>
+        </div>
+
+        {/* Quintessentially Three-Pillar Visual Index */}
         <div data-gsap-group="universes" className="mt-12 grid gap-8 lg:grid-cols-3">
           {[
             {
@@ -121,27 +219,23 @@ export function HomePage() {
               asset: mediaRegistry.conciergeTable,
             },
           ].map((u) => (
-            <article
-              key={u.num}
-              data-gsap-item
-              className="group flex flex-col border border-[#E8E2D9] bg-[#FFFFFF]"
-            >
+            <article key={u.num} data-gsap-item className="group flex flex-col border-b border-[#E5E3DD] pb-7">
               <Link to={u.to} className="block overflow-hidden">
                 <SafeImage asset={u.asset} aspectClassName="aspect-[4/3]" hoverZoom />
               </Link>
-              <div className="flex flex-1 flex-col justify-between p-7">
+              <div className="flex flex-1 flex-col justify-between pt-6">
                 <div>
-                  <span className="text-xs font-semibold tracking-[0.2em] text-[#8C7343]">
+                  <span className="text-[11px] font-semibold tracking-[0.22em] text-[#856B3A] uppercase">
                     {u.num}
                   </span>
-                  <h3 className="mt-2 font-display text-3xl font-medium text-[#141414]">
+                  <h3 className="mt-2 font-display text-3xl font-normal text-[#0B0B0B]">
                     {u.title}
                   </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-[#5C5A56]">{u.desc}</p>
+                  <p className="mt-3 text-sm leading-relaxed text-[#4A4A48]">{u.desc}</p>
                 </div>
                 <Link
                   to={u.to}
-                  className="mt-6 inline-flex items-center gap-2 text-xs font-semibold tracking-wider text-[#141414] uppercase underline-offset-4 transition-colors hover:text-[#8C7343] hover:underline"
+                  className="mt-6 inline-flex items-center gap-2 text-[11px] font-semibold tracking-[0.18em] text-[#0B0B0B] uppercase underline-offset-4 transition-colors hover:text-[#856B3A] hover:underline"
                 >
                   <span>{u.cta}</span>
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -152,21 +246,21 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* Section 4 — Résidences à découvrir */}
-      <section className="border-t border-[#E8E2D9] bg-[#FFFFFF] py-20 lg:py-28">
-        <div className="mx-auto max-w-[1320px] px-4 sm:px-8">
+      {/* 4. Estates · Résidences de prestige */}
+      <section className="border-t border-[#E5E3DD] bg-[#F5F4F0] py-20 lg:py-28">
+        <div className="mx-auto max-w-[1380px] px-4 sm:px-8">
           <div data-gsap-reveal className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
             <div>
-              <p className="text-xs font-semibold tracking-[0.2em] text-[#8C7343] uppercase">
-                {t.home.residencesEyebrow}
+              <p className="text-[11px] font-semibold tracking-[0.24em] text-[#856B3A] uppercase">
+                Estates · {t.home.residencesEyebrow}
               </p>
-              <h2 className="mt-3 font-display text-3xl font-medium text-[#141414] sm:text-5xl">
+              <h2 className="mt-3 font-display text-3xl font-normal text-[#0B0B0B] sm:text-5xl">
                 {t.home.residencesTitle}
               </h2>
             </div>
             <Link
               to="/residences"
-              className="inline-flex min-h-[44px] items-center gap-2 border border-[#141414] px-6 py-2.5 text-xs font-semibold tracking-wider text-[#141414] uppercase whitespace-nowrap transition-colors hover:bg-[#141414] hover:text-[#FAF9F6]"
+              className="inline-flex min-h-[44px] items-center gap-2 border border-[#0B0B0B] px-6 py-2.5 text-[11px] font-semibold tracking-[0.18em] text-[#0B0B0B] uppercase whitespace-nowrap transition-colors hover:bg-[#0B0B0B] hover:text-[#FFFFFF]"
             >
               <span>{t.home.residencesAll}</span>
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -183,74 +277,82 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* Section 4b — Quartiers de prestige */}
+      {/* 4b. Quartiers de prestige (Bastos, Golf, Bonapriso, Akwa) */}
       <NeighborhoodGuide />
 
-      {/* Section 5 — Mobilité premium */}
-      <section className="border-t border-[#E8E2D9] bg-[#FAF9F6] py-20 lg:py-28">
-        <div className="mx-auto max-w-[1320px] px-4 sm:px-8">
+      {/* 5. Dark Editorial Split — Travel & VIP Chauffeur Fleet */}
+      <section className="bg-[#0B0B0B] py-20 text-[#FFFFFF] lg:py-28">
+        <div className="mx-auto max-w-[1380px] px-4 sm:px-8">
           <div className="grid items-stretch gap-12 lg:grid-cols-12">
             <div data-gsap-reveal className="flex flex-col justify-between lg:col-span-5">
               <div>
-                <p className="text-xs font-semibold tracking-[0.2em] text-[#8C7343] uppercase">
-                  {t.home.vehiclesEyebrow}
+                <p className="text-[11px] font-semibold tracking-[0.24em] text-[#B89B5E] uppercase">
+                  Travel &amp; {t.home.vehiclesEyebrow}
                 </p>
-                <h2 className="mt-3 font-display text-3xl font-medium text-[#141414] sm:text-5xl">
-                  {t.home.vehiclesTitle}
+                <h2 className="mt-3 font-display text-3xl font-normal text-[#FFFFFF] sm:text-5xl">
+                  {lang === 'fr' ? (
+                    <>
+                      L’art de <em className="italic">voyager autrement</em>
+                    </>
+                  ) : (
+                    <>
+                      The art of <em className="italic">traveling well</em>
+                    </>
+                  )}
                 </h2>
-                <p className="mt-5 text-base leading-relaxed text-[#5C5A56]">
+                <p className="mt-5 text-base leading-relaxed text-[#FFFFFF]/75">
                   {t.home.vehiclesDesc}
                 </p>
               </div>
 
-              <div className="mt-8 border-t border-[#E8E2D9] pt-6">
-                <ul className="divide-y divide-[#E8E2D9]">
+              <div className="mt-8 border-t border-[#FFFFFF]/15 pt-6">
+                <ul className="divide-y divide-[#FFFFFF]/12">
                   {featuredVehicles.map((v) => (
                     <li key={v.id}>
                       <Link
                         to={`/vehicules/${v.slug}`}
-                        className="flex items-center justify-between gap-4 py-4 transition-colors hover:text-[#8C7343]"
+                        className="flex items-center justify-between gap-4 py-4 transition-colors hover:text-[#B89B5E]"
                       >
                         <div>
-                          <span className="block font-display text-xl font-medium text-[#141414]">
+                          <span className="block font-display text-xl font-normal text-[#FFFFFF]">
                             {v.name}
                           </span>
-                          <span className="text-xs text-[#66635E]">
+                          <span className="text-xs text-[#FFFFFF]/60">
                             {pick(v.categoryLabel)} · {v.seats} {t.common.seats}
                           </span>
                         </div>
-                        <span className="text-sm font-semibold tabular-nums text-[#141414] whitespace-nowrap">
+                        <span className="text-sm font-semibold tabular-nums text-[#FFFFFF] whitespace-nowrap">
                           {formatPrice(v.pricePerDayXAF, lang)}{' '}
-                          <span className="text-xs font-normal text-[#66635E]">{t.common.perDay}</span>
+                          <span className="text-xs font-normal text-[#FFFFFF]/55">{t.common.perDay}</span>
                         </span>
                       </Link>
                     </li>
                   ))}
                 </ul>
 
-                <div className="mt-7 flex flex-wrap gap-3">
+                <div className="mt-8 flex flex-wrap gap-3">
                   <Link
                     to="/vehicules"
-                    className="inline-flex min-h-[46px] items-center gap-2 bg-[#141414] px-6 py-3 text-xs font-semibold tracking-wider text-[#FAF9F6] uppercase transition-colors hover:bg-[#8C7343]"
+                    className="inline-flex min-h-[46px] items-center gap-2 border border-[#FFFFFF] bg-[#FFFFFF] px-6 py-3 text-[11px] font-semibold tracking-[0.18em] text-[#0B0B0B] uppercase transition-colors hover:bg-transparent hover:text-[#FFFFFF]"
                   >
                     <span>{t.home.vehiclesAll}</span>
                     <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </Link>
                   <Link
-                    to="/reservation?type=vehicle"
-                    className="inline-flex min-h-[46px] items-center gap-2 border border-[#141414] px-6 py-3 text-xs font-semibold tracking-wider text-[#141414] uppercase transition-colors hover:bg-[#141414] hover:text-[#FAF9F6]"
+                    to="/voyages"
+                    className="inline-flex min-h-[46px] items-center gap-2 border border-[#FFFFFF]/35 px-6 py-3 text-[11px] font-semibold tracking-[0.18em] text-[#FFFFFF] uppercase transition-colors hover:border-[#B89B5E] hover:text-[#B89B5E]"
                   >
-                    <span>{t.common.book}</span>
+                    <span>{t.nav.travel}</span>
                   </Link>
                 </div>
               </div>
             </div>
 
             <div data-gsap-reveal className="lg:col-span-7">
-              <div className="h-full border border-[#E8E2D9] bg-[#FFFFFF] p-3">
+              <div className="h-full border border-[#FFFFFF]/12 bg-[#141414] p-2">
                 <SafeImage
                   asset={mediaRegistry.vehicleFleet}
-                  aspectClassName="aspect-[4/3] lg:h-full lg:min-h-[440px] lg:aspect-auto"
+                  aspectClassName="aspect-[4/3] lg:h-full lg:min-h-[460px] lg:aspect-auto"
                   showDemoBadge
                 />
               </div>
@@ -259,15 +361,15 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* Section 6 — Conciergerie éditoriale */}
-      <section className="border-t border-[#E8E2D9] bg-[#FFFFFF] py-20 lg:py-28">
-        <div className="mx-auto max-w-[1320px] px-4 sm:px-8">
+      {/* 6. Alabaster Editorial Split — Private Concierge & Prestige Events */}
+      <section className="border-t border-[#E5E3DD] bg-[#F5F4F0] py-20 lg:py-28">
+        <div className="mx-auto max-w-[1380px] px-4 sm:px-8">
           <div className="grid items-stretch gap-12 lg:grid-cols-12">
             <div data-gsap-reveal className="order-2 lg:order-1 lg:col-span-6">
-              <div className="h-full border border-[#E8E2D9] bg-[#FAF9F6] p-3">
+              <div className="h-full border border-[#E5E3DD] bg-[#FFFFFF] p-2">
                 <SafeImage
                   asset={mediaRegistry.conciergeTable}
-                  aspectClassName="aspect-[4/3] lg:h-full lg:min-h-[440px] lg:aspect-auto"
+                  aspectClassName="aspect-[4/3] lg:h-full lg:min-h-[460px] lg:aspect-auto"
                   showDemoBadge
                 />
               </div>
@@ -275,30 +377,30 @@ export function HomePage() {
 
             <div data-gsap-reveal className="order-1 flex flex-col justify-between lg:order-2 lg:col-span-6">
               <div>
-                <p className="text-xs font-semibold tracking-[0.2em] text-[#8C7343] uppercase">
+                <p className="text-[11px] font-semibold tracking-[0.24em] text-[#856B3A] uppercase">
                   {t.home.conciergeEyebrow}
                 </p>
-                <h2 className="mt-3 font-display text-3xl font-medium text-[#141414] sm:text-5xl">
+                <h2 className="mt-3 font-display text-3xl font-normal text-[#0B0B0B] sm:text-5xl">
                   {t.home.conciergeTitle}
                 </h2>
-                <p className="mt-4 text-base leading-relaxed text-[#5C5A56]">
+                <p className="mt-4 text-base leading-relaxed text-[#4A4A48]">
                   {t.home.conciergeDesc}
                 </p>
               </div>
 
-              <div className="mt-8 divide-y divide-[#E8E2D9] border-t border-b border-[#E8E2D9]">
+              <div className="mt-8 divide-y divide-[#E5E3DD] border-t border-b border-[#E5E3DD]">
                 {featuredConcierge.map((srv) => (
                   <div key={srv.id} className="py-5">
                     <div className="flex flex-wrap items-baseline justify-between gap-2">
-                      <h3 className="font-display text-2xl font-medium text-[#141414]">
+                      <h3 className="font-display text-2xl font-normal text-[#0B0B0B]">
                         <Link
                           to={`/conciergerie/${srv.slug}`}
-                          className="transition-colors hover:text-[#8C7343]"
+                          className="transition-colors hover:text-[#856B3A]"
                         >
                           {pick(srv.title)}
                         </Link>
                       </h3>
-                      <span className="text-xs font-semibold tracking-wide text-[#8C7343] tabular-nums">
+                      <span className="text-xs font-semibold tracking-wide text-[#856B3A] tabular-nums">
                         {srv.startingPriceXAF
                           ? `${lang === 'fr' ? 'Dès' : 'From'} ${formatPrice(srv.startingPriceXAF, lang)} / ${
                               lang === 'fr' ? 'mois' : 'month'
@@ -306,20 +408,26 @@ export function HomePage() {
                           : pick(srv.pricingLabel)}
                       </span>
                     </div>
-                    <p className="mt-2 text-sm leading-relaxed text-[#5C5A56]">
+                    <p className="mt-2 text-sm leading-relaxed text-[#4A4A48]">
                       {pick(srv.shortDescription)}
                     </p>
                   </div>
                 ))}
               </div>
 
-              <div className="mt-8">
+              <div className="mt-8 flex flex-wrap gap-3">
                 <Link
                   to="/conciergerie"
-                  className="inline-flex min-h-[46px] items-center gap-2 border border-[#141414] px-6 py-3 text-xs font-semibold tracking-wider text-[#141414] uppercase transition-colors hover:bg-[#141414] hover:text-[#FAF9F6]"
+                  className="inline-flex min-h-[46px] items-center gap-2 border border-[#0B0B0B] bg-[#0B0B0B] px-6 py-3 text-[11px] font-semibold tracking-[0.18em] text-[#FFFFFF] uppercase transition-colors hover:bg-transparent hover:text-[#0B0B0B]"
                 >
                   <span>{t.home.conciergeAll}</span>
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </Link>
+                <Link
+                  to="/evenements"
+                  className="inline-flex min-h-[46px] items-center gap-2 border border-[#0B0B0B] px-6 py-3 text-[11px] font-semibold tracking-[0.18em] text-[#0B0B0B] uppercase transition-colors hover:bg-[#0B0B0B] hover:text-[#FFFFFF]"
+                >
+                  <span>{t.nav.events}</span>
                 </Link>
               </div>
             </div>
@@ -327,46 +435,87 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* Section 7 — L'expérience Proluxia */}
-      <section className="bg-[#141414] py-20 text-[#FAF9F6] lg:py-28">
-        <div className="mx-auto max-w-[1320px] px-4 sm:px-8">
-          <div data-gsap-reveal className="max-w-2xl">
-            <p className="text-xs font-semibold tracking-[0.2em] text-[#B59A68] uppercase">
-              {t.home.experienceEyebrow}
-            </p>
-            <h2 className="mt-3 font-display text-3xl font-medium text-[#FAF9F6] sm:text-5xl">
-              {t.home.experienceTitle}
-            </h2>
-            <p className="mt-4 text-base leading-relaxed text-[#E8E2D9]/80">
-              {t.home.experienceDesc}
-            </p>
+      {/* 7. NOTED. — Quintessentially Editorial Journal Preview */}
+      <section className="border-t border-[#E5E3DD] bg-[#FFFFFF] py-20 lg:py-28">
+        <div className="mx-auto max-w-[1380px] px-4 sm:px-8">
+          <div data-gsap-reveal className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
+            <div>
+              <p className="text-[11px] font-semibold tracking-[0.26em] text-[#856B3A] uppercase">
+                Noted · {t.nav.journal}
+              </p>
+              <h2 className="mt-3 font-display text-3xl font-normal text-[#0B0B0B] sm:text-5xl">
+                {lang === 'fr' ? (
+                  <>
+                    Notes éditoriales <em className="italic">&amp; art de recevoir</em>
+                  </>
+                ) : (
+                  <>
+                    Editorial briefs <em className="italic">&amp; hospitality</em>
+                  </>
+                )}
+              </h2>
+            </div>
+            <Link
+              to="/journal"
+              className="inline-flex min-h-[44px] items-center gap-2 border border-[#0B0B0B] px-6 py-2.5 text-[11px] font-semibold tracking-[0.18em] text-[#0B0B0B] uppercase whitespace-nowrap transition-colors hover:bg-[#0B0B0B] hover:text-[#FFFFFF]"
+            >
+              <span>{lang === 'fr' ? 'Lire le Journal' : 'Explore Noted'}</span>
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </Link>
           </div>
 
-          <div
-            data-gsap-group="pillars"
-            className="mt-14 grid gap-8 border-t border-[#FAF9F6]/15 pt-12 md:grid-cols-3"
-          >
-            {t.home.pillars.map((pillar) => (
-              <div key={pillar.num} data-gsap-item className="space-y-3">
-                <span className="text-xs font-semibold tracking-[0.2em] text-[#B59A68]">
-                  {pillar.num}
-                </span>
-                <h3 className="font-display text-2xl font-medium text-[#FAF9F6]">{pillar.title}</h3>
-                <p className="text-sm leading-relaxed text-[#E8E2D9]/75">{pillar.text}</p>
-              </div>
+          <div data-gsap-group="noted" className="mt-12 grid gap-8 md:grid-cols-3">
+            {journalArticles.map((article) => (
+              <article
+                key={article.id}
+                data-gsap-item
+                className="group flex flex-col justify-between border-b border-[#E5E3DD] pb-7"
+              >
+                <div>
+                  <Link to={`/journal/${article.slug}`} className="block overflow-hidden">
+                    <SafeImage asset={article.media} aspectClassName="aspect-[4/3]" hoverZoom />
+                  </Link>
+                  <div className="mt-5 flex items-center gap-2 text-[11px] font-semibold tracking-[0.16em] text-[#856B3A] uppercase">
+                    <span>{pick(article.categoryLabel)}</span>
+                    <span aria-hidden="true">·</span>
+                    <span className="text-[#666460]">{pick(article.readTime)}</span>
+                  </div>
+                  <h3 className="mt-2 font-display text-2xl font-normal text-[#0B0B0B]">
+                    <Link
+                      to={`/journal/${article.slug}`}
+                      className="transition-colors hover:text-[#856B3A]"
+                    >
+                      {pick(article.title)}
+                    </Link>
+                  </h3>
+                  <p className="mt-3 text-sm leading-relaxed text-[#4A4A48]">
+                    {pick(article.excerpt)}
+                  </p>
+                </div>
+                <Link
+                  to={`/journal/${article.slug}`}
+                  className="mt-5 inline-flex items-center gap-2 text-[11px] font-semibold tracking-[0.18em] text-[#0B0B0B] uppercase underline-offset-4 hover:text-[#856B3A] hover:underline"
+                >
+                  <span>{lang === 'fr' ? 'Lire l’article' : 'Read brief'}</span>
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </Link>
+              </article>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Section 8 — Comment réserver ? */}
-      <section className="border-t border-[#E8E2D9] bg-[#FAF9F6] py-20 lg:py-28">
-        <div className="mx-auto max-w-[1320px] px-4 sm:px-8">
+      {/* 8. Standards vérifiés & Carrousel de témoignages */}
+      <TestimonialsSection />
+
+      {/* 9. Comment réserver ? & Expérience PROLUXIA */}
+      <section className="border-t border-[#E5E3DD] bg-[#F5F4F0] py-20 lg:py-24">
+        <div className="mx-auto max-w-[1380px] px-4 sm:px-8">
           <div data-gsap-reveal className="max-w-2xl">
-            <p className="text-xs font-semibold tracking-[0.2em] text-[#8C7343] uppercase">
+            <p className="text-[11px] font-semibold tracking-[0.24em] text-[#856B3A] uppercase">
               {t.home.stepsEyebrow}
             </p>
-            <h2 className="mt-3 font-display text-3xl font-medium text-[#141414] sm:text-5xl">
+            <h2 className="mt-3 font-display text-3xl font-normal text-[#0B0B0B] sm:text-5xl">
               {t.home.stepsTitle}
             </h2>
           </div>
@@ -376,47 +525,43 @@ export function HomePage() {
               <div
                 key={step.num}
                 data-gsap-item
-                className="border border-[#E8E2D9] bg-[#FFFFFF] p-7 sm:p-8"
+                className="border border-[#E5E3DD] bg-[#FFFFFF] p-7 sm:p-8"
               >
-                <span className="font-display text-3xl font-medium text-[#B59A68]">
+                <span className="font-display text-3xl font-normal text-[#856B3A]">
                   {step.num}
                 </span>
-                <h3 className="mt-4 font-display text-2xl font-medium text-[#141414]">
+                <h3 className="mt-4 font-display text-2xl font-normal text-[#0B0B0B]">
                   {step.title}
                 </h3>
-                <p className="mt-3 text-sm leading-relaxed text-[#5C5A56]">{step.text}</p>
+                <p className="mt-3 text-sm leading-relaxed text-[#4A4A48]">{step.text}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Section 9 — Badges de qualité & Carrousel de témoignages */}
-      <TestimonialsSection />
-
-      {/* Section 10 — FAQ interactive */}
-      <section className="border-t border-[#E8E2D9] bg-[#FAF9F6] py-20 lg:py-28">
+      {/* 10. Interactive FAQ */}
+      <section className="border-t border-[#E5E3DD] bg-[#FFFFFF] py-20 lg:py-28">
         <div className="mx-auto max-w-[1040px] px-4 sm:px-8">
           <div data-gsap-reveal className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
-              <p className="text-xs font-semibold tracking-[0.2em] text-[#8C7343] uppercase">
+              <p className="text-[11px] font-semibold tracking-[0.24em] text-[#856B3A] uppercase">
                 {t.home.faqEyebrow}
               </p>
-              <h2 className="mt-3 font-display text-3xl font-medium text-[#141414] sm:text-4xl">
+              <h2 className="mt-3 font-display text-3xl font-normal text-[#0B0B0B] sm:text-4xl">
                 {t.home.faqTitle}
               </h2>
             </div>
             <Link
               to="/faq"
-              className="inline-flex items-center gap-2 text-xs font-semibold tracking-wider text-[#141414] uppercase underline-offset-4 hover:text-[#8C7343] hover:underline"
+              className="inline-flex items-center gap-2 text-[11px] font-semibold tracking-[0.18em] text-[#0B0B0B] uppercase underline-offset-4 hover:text-[#856B3A] hover:underline"
             >
               <span>{t.home.faqAll}</span>
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
             </Link>
           </div>
 
-          {/* Interactive Home FAQ Filter & Keyword Bar */}
-          <div className="mt-8 flex flex-col gap-3 border border-[#E8E2D9] bg-[#FFFFFF] p-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="mt-8 flex flex-col gap-3 border border-[#E5E3DD] bg-[#F5F4F0] p-4 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex flex-wrap gap-1.5">
               {homeFaqThemes.map((theme) => {
                 const active = homeFaqTheme === theme.key;
@@ -426,10 +571,10 @@ export function HomePage() {
                     type="button"
                     onClick={() => setHomeFaqTheme(theme.key)}
                     aria-pressed={active}
-                    className={`min-h-[36px] cursor-pointer px-3.5 py-1.5 text-xs font-semibold tracking-wider uppercase whitespace-nowrap transition-colors ${
+                    className={`min-h-[36px] cursor-pointer px-3.5 py-1.5 text-[11px] font-semibold tracking-[0.14em] uppercase whitespace-nowrap transition-colors ${
                       active
-                        ? 'bg-[#141414] text-[#FAF9F6]'
-                        : 'border border-[#E8E2D9] bg-[#FAF9F6] text-[#5C5A56] hover:border-[#141414] hover:text-[#141414]'
+                        ? 'bg-[#0B0B0B] text-[#FFFFFF]'
+                        : 'border border-[#E5E3DD] bg-[#FFFFFF] text-[#4A4A48] hover:border-[#0B0B0B] hover:text-[#0B0B0B]'
                     }`}
                   >
                     {theme.label}
@@ -443,7 +588,7 @@ export function HomePage() {
                 {lang === 'fr' ? 'Filtrer la FAQ par mot-clé' : 'Filter FAQ by keyword'}
               </label>
               <Search
-                className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#66635E]"
+                className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#666460]"
                 aria-hidden="true"
               />
               <input
@@ -452,14 +597,14 @@ export function HomePage() {
                 value={homeFaqQuery}
                 onChange={(e) => setHomeFaqQuery(e.target.value)}
                 placeholder={lang === 'fr' ? 'Mot-clé (ex. Bastos, vol...)' : 'Keyword (e.g. Bastos, flight...)'}
-                className="min-h-[38px] w-full border border-[#E8E2D9] bg-[#FAF9F6] pl-9 pr-8 text-xs text-[#141414] placeholder:text-[#66635E] focus:border-[#B59A68] focus:bg-[#FFFFFF] focus:outline-none"
+                className="min-h-[38px] w-full border border-[#E5E3DD] bg-[#FFFFFF] pl-9 pr-8 text-xs text-[#0B0B0B] placeholder:text-[#666460] focus:border-[#0B0B0B] focus:outline-none"
               />
               {homeFaqQuery && (
                 <button
                   type="button"
                   onClick={() => setHomeFaqQuery('')}
                   aria-label={lang === 'fr' ? 'Effacer' : 'Clear'}
-                  className="absolute right-1.5 top-1/2 inline-flex h-6 w-6 -translate-y-1/2 cursor-pointer items-center justify-center text-[#66635E] hover:text-[#141414]"
+                  className="absolute right-1.5 top-1/2 inline-flex h-6 w-6 -translate-y-1/2 cursor-pointer items-center justify-center text-[#666460] hover:text-[#0B0B0B]"
                 >
                   <X className="h-3.5 w-3.5" aria-hidden="true" />
                 </button>
@@ -467,12 +612,12 @@ export function HomePage() {
             </div>
           </div>
 
-          <div className="mt-6 bg-[#FFFFFF] px-5 sm:px-7">
+          <div className="mt-6 bg-[#FFFFFF]">
             {homeFaqs.length > 0 ? (
               <AccordionList items={homeFaqs} showCategoryLabel />
             ) : (
-              <div className="py-10 text-center">
-                <p className="text-sm text-[#5C5A56]">
+              <div className="border border-[#E5E3DD] py-10 text-center">
+                <p className="text-sm text-[#4A4A48]">
                   {lang === 'fr'
                     ? 'Aucune question ne correspond à ce filtre.'
                     : 'No questions match this filter.'}
@@ -483,7 +628,7 @@ export function HomePage() {
                     setHomeFaqTheme('all');
                     setHomeFaqQuery('');
                   }}
-                  className="mt-3 cursor-pointer text-xs font-semibold tracking-wider text-[#8C7343] uppercase underline underline-offset-4"
+                  className="mt-3 cursor-pointer text-xs font-semibold tracking-wider text-[#856B3A] uppercase underline underline-offset-4"
                 >
                   {t.common.resetFilters}
                 </button>
@@ -493,28 +638,31 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* Section 11 — Appel à l'action final */}
-      <section className="border-t border-[#E8E2D9] bg-[#E8E2D9]/45 py-20 lg:py-24">
+      {/* 11. Closing Dark Editorial Gateway */}
+      <section className="bg-[#0B0B0B] py-20 text-[#FFFFFF] lg:py-28">
         <div data-gsap-reveal className="mx-auto max-w-[920px] px-4 text-center sm:px-8">
-          <h2 className="font-display text-3xl font-medium text-[#141414] sm:text-5xl">
+          <p className="text-[11px] font-semibold tracking-[0.26em] text-[#B89B5E] uppercase">
+            PROLUXIA · Cameroun
+          </p>
+          <h2 className="mt-4 font-display text-3xl font-normal text-[#FFFFFF] sm:text-5xl">
             {t.home.finalCtaTitle}
           </h2>
-          <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-[#5C5A56]">
+          <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-[#FFFFFF]/75">
             {t.home.finalCtaSubtitle}
           </p>
-          <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
+          <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
             <a
               href={generalWaUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[48px] items-center justify-center gap-2.5 bg-[#141414] px-8 py-3.5 text-xs font-semibold tracking-wider text-[#FAF9F6] uppercase transition-colors hover:bg-[#8C7343]"
+              className="inline-flex min-h-[48px] items-center justify-center gap-2.5 border border-[#FFFFFF] bg-[#FFFFFF] px-8 py-3.5 text-[11px] font-semibold tracking-[0.2em] text-[#0B0B0B] uppercase transition-colors hover:bg-transparent hover:text-[#FFFFFF]"
             >
               <WhatsAppIcon className="h-4 w-4 text-[#25D366]" />
               <span>{t.home.finalCtaButton}</span>
             </a>
             <Link
               to="/reservation"
-              className="inline-flex min-h-[48px] items-center justify-center gap-2 border border-[#141414] px-8 py-3.5 text-xs font-semibold tracking-wider text-[#141414] uppercase transition-colors hover:bg-[#141414] hover:text-[#FAF9F6]"
+              className="inline-flex min-h-[48px] items-center justify-center gap-2 border border-[#FFFFFF]/35 px-8 py-3.5 text-[11px] font-semibold tracking-[0.2em] text-[#FFFFFF] uppercase transition-colors hover:border-[#B89B5E] hover:text-[#B89B5E]"
             >
               <SlidersHorizontal className="h-3.5 w-3.5" aria-hidden="true" />
               <span>{t.nav.book}</span>
