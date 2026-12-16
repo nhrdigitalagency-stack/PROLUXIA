@@ -63,17 +63,17 @@ export function NeighborhoodGuide({ onSelectCityFilter }: NeighborhoodGuideProps
   return (
     <section
       aria-labelledby="neighborhood-guide-heading"
-      className="border-t border-[#E5E3DD] bg-[#FFFFFF] py-20 lg:py-28"
+      className="border-t border-[#E5E3DD] bg-[#FFFFFF] py-24 lg:py-32"
     >
-      <div className="mx-auto max-w-[1380px] px-4 sm:px-8">
+      <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-10">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
-            <p className="text-[11px] font-semibold tracking-[0.24em] text-[#856B3A] uppercase">
+            <p className="text-[11px] font-medium tracking-[0.26em] text-[#856B3A] uppercase">
               {lang === 'fr' ? 'Repères géographiques' : 'Location guide'}
             </p>
             <h2
               id="neighborhood-guide-heading"
-              className="mt-3 font-display text-3xl font-normal text-[#0B0B0B] sm:text-5xl"
+              className="mt-3 font-display text-3xl font-light text-[#0B0B0B] sm:text-5xl"
             >
               {lang === 'fr'
                 ? 'Choisir votre quartier à Yaoundé et Douala'
@@ -90,7 +90,7 @@ export function NeighborhoodGuide({ onSelectCityFilter }: NeighborhoodGuideProps
           <div
             role="tablist"
             aria-label={lang === 'fr' ? 'Choisir la ville' : 'Select city'}
-            className="inline-grid grid-cols-2 border border-[#E5E3DD] bg-[#F5F4F0] p-1 self-start lg:self-auto"
+            className="inline-flex border-b border-[#E5E3DD] self-start lg:self-auto"
           >
             {(['Yaoundé', 'Douala'] as const).map((city) => {
               const active = selectedCity === city;
@@ -101,10 +101,10 @@ export function NeighborhoodGuide({ onSelectCityFilter }: NeighborhoodGuideProps
                   role="tab"
                   aria-selected={active}
                   onClick={() => handleCityChange(city)}
-                  className={`min-h-[42px] cursor-pointer px-6 py-2 text-[11px] font-semibold tracking-[0.16em] uppercase whitespace-nowrap transition-colors ${
+                  className={`min-h-[42px] cursor-pointer px-6 py-2 text-[11px] font-medium tracking-[0.18em] uppercase whitespace-nowrap transition-colors ${
                     active
-                      ? 'bg-[#0B0B0B] text-[#FFFFFF]'
-                      : 'text-[#4A4A48] hover:text-[#0B0B0B]'
+                      ? 'border-b-2 border-[#0B0B0B] text-[#0B0B0B]'
+                      : 'text-[#666460] hover:text-[#0B0B0B]'
                   }`}
                 >
                   {city}
@@ -115,9 +115,9 @@ export function NeighborhoodGuide({ onSelectCityFilter }: NeighborhoodGuideProps
         </div>
 
         {/* Interactive Split Panel */}
-        <div className="mt-10 grid items-stretch gap-8 lg:grid-cols-12">
-          {/* Left: Neighborhood selector cards */}
-          <div className="flex flex-col gap-4 lg:col-span-4">
+        <div className="mt-12 grid items-stretch border-t border-b border-[#E5E3DD] lg:grid-cols-12">
+          {/* Left: Neighborhood selector rows */}
+          <div className="flex flex-col divide-y divide-[#E5E3DD] border-b border-[#E5E3DD] lg:col-span-4 lg:border-b-0 lg:border-r">
             {cityDistricts.map((district, index) => {
               const isSelected = district.id === activeNeighborhood.id;
               return (
@@ -126,16 +126,16 @@ export function NeighborhoodGuide({ onSelectCityFilter }: NeighborhoodGuideProps
                   type="button"
                   onClick={() => setSelectedId(district.id)}
                   aria-pressed={isSelected}
-                  className={`flex flex-1 cursor-pointer flex-col justify-between border p-6 text-left transition-colors ${
+                  className={`flex flex-1 cursor-pointer flex-col justify-between p-7 text-left transition-colors ${
                     isSelected
-                      ? 'border-[#0B0B0B] bg-[#0B0B0B] text-[#FFFFFF]'
-                      : 'border-[#E5E3DD] bg-[#FFFFFF] text-[#0B0B0B] hover:border-[#0B0B0B]'
+                      ? 'bg-[#0B0B0B] text-[#FFFFFF]'
+                      : 'bg-[#FFFFFF] text-[#0B0B0B] hover:bg-[#F5F4F0]'
                   }`}
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2">
                       <span
-                        className={`text-xs font-semibold tracking-[0.2em] ${
+                        className={`text-[11px] font-medium tracking-[0.22em] uppercase ${
                           isSelected ? 'text-[#B89B5E]' : 'text-[#856B3A]'
                         }`}
                       >
@@ -148,7 +148,7 @@ export function NeighborhoodGuide({ onSelectCityFilter }: NeighborhoodGuideProps
                         aria-hidden="true"
                       />
                     </div>
-                    <h3 className="mt-3 font-display text-3xl font-medium">{district.name}</h3>
+                    <h3 className="mt-3 font-display text-3xl font-light">{district.name}</h3>
                     <p
                       className={`mt-2 text-sm leading-relaxed ${
                         isSelected ? 'text-white/80' : 'text-[#4A4845]'
@@ -163,12 +163,12 @@ export function NeighborhoodGuide({ onSelectCityFilter }: NeighborhoodGuideProps
           </div>
 
           {/* Right: Active Neighborhood Details & Matching Residences */}
-          <div className="flex flex-col justify-between border border-[#E5E3DD] bg-[#F5F4F0] p-7 sm:p-9 lg:col-span-8">
+          <div className="flex flex-col justify-between bg-[#F5F4F0] p-7 sm:p-10 lg:col-span-8 lg:p-12">
             <div>
-              <p className="text-xs font-semibold tracking-[0.2em] text-[#856B3A] uppercase">
+              <p className="text-[11px] font-medium tracking-[0.22em] text-[#856B3A] uppercase">
                 {activeNeighborhood.city} · {activeNeighborhood.name}
               </p>
-              <h3 className="mt-2 font-display text-3xl font-medium text-[#0B0B0B] sm:text-4xl">
+              <h3 className="mt-2 font-display text-3xl font-light text-[#0B0B0B] sm:text-4xl">
                 {pick(activeNeighborhood.tagline)}
               </h3>
               <p className="mt-4 text-base leading-relaxed text-[#4A4845]">

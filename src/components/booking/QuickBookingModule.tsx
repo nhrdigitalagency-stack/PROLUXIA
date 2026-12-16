@@ -219,20 +219,20 @@ export function QuickBookingModule() {
   };
 
   const inputClass =
-    'mt-1.5 w-full min-h-[44px] border border-[#E5E3DD] bg-[#F5F4F0] px-3.5 py-2.5 text-sm text-[#0B0B0B] transition-colors focus:border-[#0B0B0B] focus:bg-[#FFFFFF] focus:outline-none';
-  const labelClass = 'block text-[11px] font-semibold tracking-[0.14em] text-[#0B0B0B] uppercase';
+    'mt-1.5 w-full min-h-[44px] border-b border-[#D5D2CB] bg-transparent px-0 py-2.5 text-sm text-[#0B0B0B] transition-colors focus:border-[#0B0B0B] focus:outline-none';
+  const labelClass = 'block text-[11px] font-medium tracking-[0.16em] text-[#666460] uppercase';
 
   return (
     <section
       aria-labelledby="quick-booking-heading"
-      className="mx-auto max-w-[1240px] px-4 pb-12 sm:px-8"
+      className="border-t border-[#E5E3DD] bg-[#FFFFFF] py-10 sm:py-14"
     >
-      <div className="border border-[#E5E3DD] bg-[#FFFFFF] p-6 sm:p-8 lg:p-10">
+      <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-10">
         <div className="flex flex-col justify-between gap-6 border-b border-[#E5E3DD] pb-6 lg:flex-row lg:items-end">
           <div>
             <h2
               id="quick-booking-heading"
-              className="font-display text-2xl font-normal text-[#0B0B0B] sm:text-3xl"
+              className="font-display text-2xl font-light text-[#0B0B0B] sm:text-3xl"
             >
               {t.quickBooking.title}
             </h2>
@@ -244,7 +244,7 @@ export function QuickBookingModule() {
             <div
               role="tablist"
               aria-label={t.quickBooking.title}
-              className="grid grid-cols-3 border border-[#E5E3DD] bg-[#F5F4F0] p-1"
+              className="flex flex-wrap gap-1 border-b border-[#E5E3DD]"
             >
             {(['residence', 'vehicle', 'concierge'] as ServiceType[]).map((tab) => {
               const selected = activeTab === tab;
@@ -255,10 +255,10 @@ export function QuickBookingModule() {
                   role="tab"
                   aria-selected={selected}
                   onClick={() => switchTab(tab)}
-                  className={`min-h-[40px] cursor-pointer px-4 py-2 text-[11px] font-semibold tracking-[0.16em] uppercase whitespace-nowrap transition-colors ${
+                  className={`min-h-[40px] cursor-pointer px-4 py-2 text-[11px] font-medium tracking-[0.18em] uppercase whitespace-nowrap transition-colors ${
                     selected
-                      ? 'bg-[#0B0B0B] text-[#FFFFFF]'
-                      : 'text-[#4A4A48] hover:text-[#0B0B0B]'
+                      ? 'border-b-2 border-[#0B0B0B] text-[#0B0B0B]'
+                      : 'text-[#666460] hover:text-[#0B0B0B]'
                   }`}
                 >
                   {t.quickBooking.tabs[tab]}
@@ -641,7 +641,7 @@ export function QuickBookingModule() {
             </div>
           )}
 
-          <p className="text-[11px] text-[#66635E]">{t.quickBooking.disclaimer}</p>
+          <p className="text-[11px] text-[#666460]">{t.quickBooking.disclaimer}</p>
         </form>
       </div>
     </section>

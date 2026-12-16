@@ -99,7 +99,7 @@ export function Header() {
             : 'border-b border-[#E5E3DD] bg-[#FFFFFF]/98 text-[#0B0B0B]'
         }`}
       >
-        <div className="mx-auto grid h-16 max-w-[1380px] grid-cols-[1fr_auto_1fr] items-center gap-4 px-4 sm:h-20 sm:px-8">
+        <div className="mx-auto grid h-16 max-w-[1440px] grid-cols-[1fr_auto_1fr] items-center gap-4 px-4 sm:h-20 sm:px-8 lg:px-10">
           {/* Left Zone: Editorial Menu Trigger + Core Links */}
           <div className="flex items-center gap-6">
             <button
@@ -109,7 +109,7 @@ export function Header() {
               aria-expanded={drawerOpen}
               aria-controls="editorial-nav-drawer"
               aria-label={t.nav.menuOpen}
-              className={`inline-flex min-h-[40px] cursor-pointer items-center gap-2 text-[11px] font-semibold tracking-[0.22em] uppercase whitespace-nowrap shrink-0 transition-colors ${
+              className={`inline-flex min-h-[40px] cursor-pointer items-center gap-2 text-[11px] font-medium tracking-[0.22em] uppercase whitespace-nowrap shrink-0 transition-colors ${
                 transparentMode
                   ? 'text-[#FFFFFF] hover:text-[#B89B5E]'
                   : 'text-[#0B0B0B] hover:text-[#856B3A]'
@@ -128,7 +128,7 @@ export function Header() {
                   key={item.to}
                   to={item.to}
                   className={({ isActive }) =>
-                    `relative py-1 text-[12px] font-medium tracking-[0.14em] uppercase whitespace-nowrap shrink-0 transition-colors ${
+                    `relative py-1 text-[11px] font-medium tracking-[0.18em] uppercase whitespace-nowrap shrink-0 transition-colors ${
                       transparentMode
                         ? isActive
                           ? 'text-[#B89B5E]'
@@ -164,18 +164,18 @@ export function Header() {
             <ProluxiaLogo variant={transparentMode ? 'light' : 'dark'} showMark={false} />
           </Link>
 
-          {/* Right Zone: Secondary Links + Unboxed Currency/Lang + Account + Primary Inquiry */}
-          <div className="flex items-center justify-end gap-5">
+          {/* Right Zone: Secondary Link + Unboxed Currency/Lang + Account + Primary Inquiry */}
+          <div className="flex items-center justify-end gap-4 xl:gap-5">
             <nav
               aria-label={lang === 'fr' ? 'Navigation principale droite' : 'Primary navigation right'}
-              className="hidden items-center gap-6 xl:flex"
+              className="hidden items-center gap-5 xl:flex"
             >
               {rightNavItems.map((item) => (
                 <NavLink
                   key={item.to}
                   to={item.to}
                   className={({ isActive }) =>
-                    `relative py-1 text-[12px] font-medium tracking-[0.14em] uppercase whitespace-nowrap shrink-0 transition-colors ${
+                    `relative py-1 text-[11px] font-medium tracking-[0.18em] uppercase whitespace-nowrap shrink-0 transition-colors ${
                       transparentMode
                         ? isActive
                           ? 'text-[#B89B5E]'
@@ -191,12 +191,12 @@ export function Header() {
               ))}
             </nav>
 
-            {/* Unboxed minimalist currency & language toggles on xl */}
-            <div className="hidden items-center gap-3 text-[11px] font-medium tracking-[0.14em] uppercase 2xl:flex">
+            {/* Unboxed minimalist currency & language toggles accessible from lg upward */}
+            <div className="hidden items-center gap-2.5 text-[11px] font-medium tracking-[0.14em] uppercase whitespace-nowrap shrink-0 lg:flex">
               <div
                 role="group"
                 aria-label={lang === 'fr' ? 'Sélecteur de devise' : 'Currency selector'}
-                className="flex items-center gap-1.5"
+                className="flex items-center gap-1"
               >
                 <button
                   type="button"
@@ -230,7 +230,7 @@ export function Header() {
               <div
                 role="group"
                 aria-label={lang === 'fr' ? 'Choix de langue' : 'Language selector'}
-                className="flex items-center gap-1.5"
+                className="flex items-center gap-1"
               >
                 <button
                   type="button"
@@ -260,7 +260,7 @@ export function Header() {
 
             <Link
               to={accountTarget}
-              className={`hidden items-center gap-1.5 text-[11px] font-semibold tracking-[0.16em] uppercase whitespace-nowrap shrink-0 transition-colors sm:inline-flex ${
+              className={`hidden items-center gap-1.5 text-[11px] font-medium tracking-[0.16em] uppercase whitespace-nowrap shrink-0 transition-colors sm:inline-flex ${
                 transparentMode
                   ? 'text-[#FFFFFF]/85 hover:text-[#B89B5E]'
                   : 'text-[#0B0B0B]/80 hover:text-[#856B3A]'
@@ -272,7 +272,7 @@ export function Header() {
 
             <Link
               to="/reservation"
-              className={`inline-flex min-h-[38px] items-center justify-center border px-4 py-1.5 text-[11px] font-semibold tracking-[0.18em] uppercase whitespace-nowrap shrink-0 transition-colors ${
+              className={`inline-flex min-h-[38px] items-center justify-center border px-4 py-1.5 text-[11px] font-medium tracking-[0.2em] uppercase whitespace-nowrap shrink-0 transition-colors ${
                 transparentMode
                   ? 'border-[#FFFFFF] text-[#FFFFFF] hover:bg-[#FFFFFF] hover:text-[#0B0B0B]'
                   : 'border-[#0B0B0B] bg-[#0B0B0B] text-[#FFFFFF] hover:bg-[#FFFFFF] hover:text-[#0B0B0B]'

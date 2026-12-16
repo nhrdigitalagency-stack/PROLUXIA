@@ -164,7 +164,7 @@ export function HeroShowcase() {
   return (
     <section
       aria-label={lang === 'fr' ? 'Présentation PROLUXIA' : 'PROLUXIA Showcase'}
-      className="relative flex min-h-[90vh] flex-col justify-between overflow-hidden bg-[#0B0B0B] pt-28 pb-10 text-[#FFFFFF] sm:min-h-[94vh] sm:pt-36 sm:pb-12"
+      className="relative flex min-h-[92vh] sm:min-h-[100svh] flex-col justify-between overflow-hidden bg-[#0B0B0B] pt-28 pb-8 text-[#FFFFFF] sm:pt-36 sm:pb-10"
     >
       {/* Full-Bleed Animated Slide & Ken Burns Zoom Background */}
       <div className="absolute inset-0 z-0 overflow-hidden">
@@ -195,15 +195,15 @@ export function HeroShowcase() {
         {/* Quintessentially measured dark editorial scrim */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 z-[1] bg-[#0B0B0B]/48"
+          className="absolute inset-0 z-[1] bg-[#0B0B0B]/52"
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 z-[1] bg-gradient-to-t from-[#0B0B0B]/92 via-transparent to-[#0B0B0B]/55"
+          className="absolute inset-0 z-[1] bg-gradient-to-t from-[#0B0B0B]/92 via-transparent to-[#0B0B0B]/60"
         />
       </div>
 
-      {/* Subtle Three.js Architectural Light Field */}
+      {/* Subtle Three.js Atmospheric Light Depth */}
       <HeroCanvas />
 
       <div aria-hidden="true" className="h-4" />
@@ -212,40 +212,40 @@ export function HeroShowcase() {
       <div ref={contentRef} className="relative z-10 mx-auto w-full max-w-[1040px] px-4 text-center sm:px-8">
         <p
           data-hero-stagger
-          className="text-[11px] font-semibold tracking-[0.28em] text-[#B89B5E] uppercase"
+          className="text-[11px] font-medium tracking-[0.3em] text-[#B89B5E] uppercase"
         >
           {t.hero.eyebrow}
         </p>
 
         <h1
           data-hero-stagger
-          className="mx-auto mt-5 max-w-4xl font-display text-[clamp(2.85rem,6.4vw,5.4rem)] leading-[1.02] font-normal tracking-tight text-[#FFFFFF]"
+          className="mx-auto mt-5 max-w-4xl font-display text-[clamp(3rem,6.8vw,5.8rem)] leading-[1.02] font-light tracking-[-0.01em] text-[#FFFFFF]"
         >
           {lang === 'fr' ? (
             <>
-              L’excellence, <em className="italic font-normal">à votre service.</em>
+              L’excellence, <em className="italic font-light">à votre service.</em>
             </>
           ) : (
             <>
-              Excellence, <em className="italic font-normal">at your service.</em>
+              Excellence, <em className="italic font-light">at your service.</em>
             </>
           )}
         </h1>
 
         <p
           data-hero-stagger
-          className="mx-auto mt-6 max-w-2xl text-sm leading-relaxed text-[#FFFFFF]/85 sm:text-base sm:leading-relaxed"
+          className="mx-auto mt-6 max-w-xl text-sm leading-relaxed text-[#FFFFFF]/82 sm:text-base sm:leading-relaxed"
         >
           {t.hero.subtitle}
         </p>
 
         <div
           data-hero-stagger
-          className="mt-10 flex flex-col items-center justify-center gap-3.5 sm:flex-row sm:gap-5"
+          className="mt-10 flex flex-col items-center justify-center gap-5 sm:flex-row sm:gap-8"
         >
           <a
             href="#univers"
-            className="inline-flex min-h-[48px] items-center justify-center gap-2.5 border border-[#FFFFFF] bg-transparent px-8 py-3.5 text-[11px] font-semibold tracking-[0.22em] text-[#FFFFFF] uppercase whitespace-nowrap transition-colors hover:bg-[#FFFFFF] hover:text-[#0B0B0B]"
+            className="inline-flex min-h-[48px] items-center justify-center gap-3 border border-[#FFFFFF] bg-transparent px-9 py-3.5 text-[11px] font-medium tracking-[0.24em] text-[#FFFFFF] uppercase whitespace-nowrap transition-colors hover:bg-[#FFFFFF] hover:text-[#0B0B0B]"
           >
             <span>{t.hero.primaryCta}</span>
             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -255,31 +255,31 @@ export function HeroShowcase() {
             href={generalWaUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-[48px] items-center justify-center gap-2.5 border border-[#FFFFFF]/35 bg-[#0B0B0B]/55 px-8 py-3.5 text-[11px] font-semibold tracking-[0.22em] text-[#FFFFFF] uppercase whitespace-nowrap transition-colors hover:border-[#B89B5E] hover:text-[#B89B5E]"
+            className="inline-flex min-h-[44px] items-center justify-center gap-2 border-b border-[#FFFFFF]/35 pb-1 text-[11px] font-medium tracking-[0.2em] text-[#FFFFFF]/90 uppercase whitespace-nowrap transition-colors hover:border-[#B89B5E] hover:text-[#B89B5E]"
           >
-            <WhatsAppIcon className="h-4 w-4 text-[#25D366]" />
+            <WhatsAppIcon className="h-3.5 w-3.5 text-[#25D366]" />
             <span>{t.hero.secondaryCta}</span>
           </a>
         </div>
       </div>
 
-      {/* Minimalist Architectural Bottom Slide Bar */}
-      <div className="relative z-10 mx-auto mt-14 w-full max-w-[1380px] px-4 sm:px-8">
-        <div className="flex flex-col justify-between gap-4 border-t border-[#FFFFFF]/18 pt-5 sm:flex-row sm:items-center">
-          <div className="flex flex-wrap items-center gap-4 text-xs">
-            <span className="font-semibold tracking-[0.22em] text-[#B89B5E] uppercase tabular-nums">
+      {/* Minimalist Architectural Bottom Slide Rail */}
+      <div className="relative z-10 mx-auto mt-14 w-full max-w-[1440px] px-4 sm:px-8 lg:px-10">
+        <div className="flex flex-col justify-between gap-4 border-t border-[#FFFFFF]/16 pt-4 sm:flex-row sm:items-center">
+          <div className="flex flex-wrap items-center gap-3 text-xs">
+            <span className="font-medium tracking-[0.22em] text-[#B89B5E] uppercase tabular-nums">
               0{activeIndex + 1} / 0{HERO_SLIDES.length}
             </span>
             <span aria-hidden="true" className="text-[#FFFFFF]/30">
-              ·
-            </span>
-            <span className="text-[11px] tracking-[0.16em] text-[#FFFFFF]/70 uppercase">
-              {pick(currentSlide.locationTag)}
-            </span>
-            <span aria-hidden="true" className="hidden text-[#FFFFFF]/30 sm:inline">
               —
             </span>
-            <span className="hidden font-display text-base italic text-[#FFFFFF]/90 sm:inline">
+            <span className="text-[11px] tracking-[0.16em] text-[#FFFFFF]/75 uppercase">
+              {pick(currentSlide.locationTag)}
+            </span>
+            <span aria-hidden="true" className="hidden text-[#FFFFFF]/30 md:inline">
+              ·
+            </span>
+            <span className="hidden font-display text-base italic text-[#FFFFFF]/85 md:inline">
               {pick(currentSlide.caption)}
             </span>
           </div>

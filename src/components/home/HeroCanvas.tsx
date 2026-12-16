@@ -91,43 +91,16 @@ export function HeroCanvas() {
     const camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 100);
     camera.position.set(0, 0.15, 7.2);
 
-    const architecturalGroup = new THREE.Group();
-    scene.add(architecturalGroup);
-
-    // Primary champagne-gold architectural orbital arc
-    const outerRingGeo = new THREE.TorusGeometry(2.85, 0.007, 12, 140);
-    const outerRingMat = new THREE.MeshBasicMaterial({
-      color: 0xb89b5e,
-      transparent: true,
-      opacity: 0.2,
-    });
-    const outerRing = new THREE.Mesh(outerRingGeo, outerRingMat);
-    outerRing.position.set(0, 0.1, -1.5);
-    outerRing.rotation.set(1.18, 0.22, 0.4);
-    architecturalGroup.add(outerRing);
-
-    // Secondary delicate inner ellipse ring
-    const innerRingGeo = new THREE.TorusGeometry(2.05, 0.005, 10, 110);
-    const innerRingMat = new THREE.MeshBasicMaterial({
-      color: 0xffffff,
-      transparent: true,
-      opacity: 0.12,
-    });
-    const innerRing = new THREE.Mesh(innerRingGeo, innerRingMat);
-    innerRing.position.set(0, 0.1, -1.5);
-    innerRing.rotation.set(-0.95, 0.45, 0.1);
-    architecturalGroup.add(innerRing);
-
-    // Subtle champagne light motes
-    const particleCount = isSoftwareGl ? 90 : 210;
+    // Subtle atmospheric champagne light dust (editorial parallax depth, zero geometric rings)
+    const particleCount = isSoftwareGl ? 60 : 140;
     const positions = new Float32Array(particleCount * 3);
     const phases = new Float32Array(particleCount);
     const baseY = new Float32Array(particleCount);
 
     for (let i = 0; i < particleCount; i++) {
       const i3 = i * 3;
-      const x = (Math.random() - 0.5) * 12.0;
-      const y = (Math.random() - 0.5) * 6.2;
+      const x = (Math.random() - 0.5) * 12.5;
+      const y = (Math.random() - 0.5) * 6.5;
       const z = (Math.random() - 0.5) * 4.5 - 0.8;
       positions[i3] = x;
       positions[i3 + 1] = y;
@@ -142,10 +115,10 @@ export function HeroCanvas() {
     const spriteTexture = createGlowSpriteTexture();
     const particlesMat = new THREE.PointsMaterial({
       color: 0xb89b5e,
-      size: 0.1,
+      size: 0.085,
       map: spriteTexture,
       transparent: true,
-      opacity: 0.45,
+      opacity: 0.34,
       depthWrite: false,
       blending: THREE.AdditiveBlending,
     });
@@ -153,7 +126,7 @@ export function HeroCanvas() {
     const particles = new THREE.Points(particlesGeo, particlesMat);
     scene.add(particles);
 
-    // Pointer parallax state (pre-allocated scalars, zero per-frame allocations)
+    // Pointer parallax state
     let targetMouseX = 0;
     let targetMouseY = 0;
     let currentMouseX = 0;
@@ -191,22 +164,16 @@ export function HeroCanvas() {
       currentMouseX += (targetMouseX - currentMouseX) * 0.04;
       currentMouseY += (targetMouseY - currentMouseY) * 0.04;
 
-      architecturalGroup.rotation.y = elapsed * 0.055 + currentMouseX * 0.16;
-      architecturalGroup.rotation.x = Math.sin(elapsed * 0.18) * 0.05 - currentMouseY * 0.09;
-
-      outerRing.rotation.z = 0.4 + elapsed * 0.04;
-      innerRing.rotation.z = 0.1 - elapsed * 0.032;
-
       const posAttr = particlesGeo.getAttribute('position') as THREE.BufferAttribute;
       const arr = posAttr.array as Float32Array;
       for (let i = 0; i < particleCount; i++) {
         const i3 = i * 3;
-        arr[i3 + 1] = baseY[i] + Math.sin(elapsed * 0.45 + phases[i]) * 0.16;
+        arr[i3 + 1] = baseY[i] + Math.sin(elapsed * 0.38 + phases[i]) * 0.14;
       }
       posAttr.needsUpdate = true;
 
-      particles.rotation.y = elapsed * 0.018 + currentMouseX * 0.06;
-      particles.rotation.x = -currentMouseY * 0.04;
+      particles.rotation.y = elapsed * 0.012 + currentMouseX * 0.05;
+      particles.rotation.x = -currentMouseY * 0.03;
 
       renderer.render(scene, camera);
     };
@@ -229,10 +196,6 @@ export function HeroCanvas() {
       window.removeEventListener('resize', onResize);
       window.removeEventListener('pointermove', onPointerMove);
 
-      outerRingGeo.dispose();
-      outerRingMat.dispose();
-      innerRingGeo.dispose();
-      innerRingMat.dispose();
       particlesGeo.dispose();
       particlesMat.dispose();
       spriteTexture?.dispose();
@@ -248,7 +211,7 @@ export function HeroCanvas() {
     <div
       ref={containerRef}
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 z-[2] opacity-75"
+      className="pointer-events-none absolute inset-0 z-[2] opacity-55"
     />
   );
 }

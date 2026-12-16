@@ -81,18 +81,18 @@ export function TestimonialsSection() {
   return (
     <section
       aria-labelledby="testimonials-heading"
-      className="border-t border-[#E5E3DD] bg-[#FFFFFF] py-20 lg:py-28"
+      className="border-t border-[#E5E3DD] bg-[#FFFFFF] py-24 lg:py-32"
     >
-      <div className="mx-auto max-w-[1380px] px-4 sm:px-8">
+      <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-10">
         {/* Header + Controls */}
         <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
           <div className="max-w-2xl">
-            <p className="text-[11px] font-semibold tracking-[0.24em] text-[#856B3A] uppercase">
+            <p className="text-[11px] font-medium tracking-[0.26em] text-[#856B3A] uppercase">
               {lang === 'fr' ? 'Confiance & Engagements qualité' : 'Trust & Quality Standards'}
             </p>
             <h2
               id="testimonials-heading"
-              className="mt-3 font-display text-3xl font-normal text-[#0B0B0B] sm:text-5xl"
+              className="mt-3 font-display text-3xl font-light text-[#0B0B0B] sm:text-5xl"
             >
               {lang === 'fr'
                 ? 'Standards vérifiés & retours d’expérience'
@@ -114,7 +114,7 @@ export function TestimonialsSection() {
                       ? 'Mettre en pause le défilement des témoignages'
                       : 'Pause testimonial rotation'
                 }
-                className="inline-flex h-11 w-11 cursor-pointer items-center justify-center border border-[#E5E3DD] bg-[#F5F4F0] text-[#0B0B0B] transition-colors hover:border-[#0B0B0B]"
+                className="inline-flex h-11 w-11 cursor-pointer items-center justify-center border border-[#E5E3DD] bg-[#FFFFFF] text-[#0B0B0B] transition-colors hover:border-[#0B0B0B]"
               >
                 {isPaused ? (
                   <Play className="h-4 w-4" aria-hidden="true" />
@@ -127,7 +127,7 @@ export function TestimonialsSection() {
               type="button"
               onClick={handlePrev}
               aria-label={t.common.previous}
-              className="inline-flex h-11 w-11 cursor-pointer items-center justify-center border border-[#E5E3DD] bg-[#F5F4F0] text-[#0B0B0B] transition-colors hover:border-[#0B0B0B]"
+              className="inline-flex h-11 w-11 cursor-pointer items-center justify-center border border-[#E5E3DD] bg-[#FFFFFF] text-[#0B0B0B] transition-colors hover:border-[#0B0B0B]"
             >
               <ChevronLeft className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -135,41 +135,39 @@ export function TestimonialsSection() {
               type="button"
               onClick={handleNext}
               aria-label={t.common.next}
-              className="inline-flex h-11 w-11 cursor-pointer items-center justify-center border border-[#E5E3DD] bg-[#F5F4F0] text-[#0B0B0B] transition-colors hover:border-[#0B0B0B]"
+              className="inline-flex h-11 w-11 cursor-pointer items-center justify-center border border-[#E5E3DD] bg-[#FFFFFF] text-[#0B0B0B] transition-colors hover:border-[#0B0B0B]"
             >
               <ChevronRight className="h-4 w-4" aria-hidden="true" />
             </button>
           </div>
         </div>
 
-        {/* 4 Grounded Operational & Certification Standard Badges */}
+        {/* 4 Grounded Operational Standards — Hairline Architectural Divider Row */}
         <div
           data-gsap-group="badges"
-          className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4"
+          className="mt-14 grid divide-y divide-[#E5E3DD] border-y border-[#E5E3DD] sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x"
         >
           {qualityStandardBadges.map((badge) => (
             <div
               key={badge.id}
               data-gsap-item
-              className="flex flex-col justify-between border border-[#E5E3DD] bg-[#F5F4F0] p-6"
+              className="flex flex-col justify-between py-7 sm:px-6 lg:first:pl-0 lg:last:pr-0"
             >
               <div>
                 <div className="flex items-center justify-between gap-2">
-                  <span className="inline-flex h-10 w-10 items-center justify-center border border-[#E5E3DD] bg-[#FFFFFF]">
-                    <BadgeIcon iconKey={badge.iconKey} />
-                  </span>
-                  <span className="text-[11px] font-semibold tracking-[0.18em] text-[#856B3A] uppercase tabular-nums">
+                  <BadgeIcon iconKey={badge.iconKey} />
+                  <span className="text-[11px] font-medium tracking-[0.18em] text-[#856B3A] uppercase tabular-nums">
                     {badge.code}
                   </span>
                 </div>
-                <h3 className="mt-4 font-display text-xl font-normal text-[#0B0B0B]">
+                <h3 className="mt-5 font-display text-2xl font-light text-[#0B0B0B]">
                   {pick(badge.title)}
                 </h3>
-                <p className="mt-2 text-xs leading-relaxed text-[#4A4A48]">
+                <p className="mt-2.5 text-xs leading-relaxed text-[#4A4A48]">
                   {pick(badge.detail)}
                 </p>
               </div>
-              <div className="mt-4 flex items-center gap-1.5 border-t border-[#E5E3DD] pt-3 text-[11px] font-semibold tracking-wider text-[#856B3A] uppercase">
+              <div className="mt-5 flex items-center gap-1.5 text-[11px] font-medium tracking-wider text-[#856B3A] uppercase">
                 <Award className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>
                   {lang === 'fr' ? 'Charte opérationnelle PROLUXIA' : 'PROLUXIA Operating Standard'}
@@ -179,7 +177,7 @@ export function TestimonialsSection() {
           ))}
         </div>
 
-        {/* Interactive Testimonial Carousel */}
+        {/* Interactive Testimonial Carousel — Serene Quintessentially Pull-Quote */}
         <div
           role="region"
           aria-roledescription="carousel"
@@ -191,32 +189,16 @@ export function TestimonialsSection() {
             if (e.key === 'ArrowRight') handleNext();
           }}
           tabIndex={0}
-          className="mt-10 border border-[#E5E3DD] bg-[#0B0B0B] text-[#FFFFFF] focus:outline-none"
+          className="mt-14 bg-[#0B0B0B] text-[#FFFFFF] focus:outline-none"
         >
-          {/* Transparency disclosure bar */}
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/12 bg-[#141414] px-6 py-3 text-xs text-white/80 sm:px-10">
-            <div className="flex items-center gap-2">
-              <Info className="h-3.5 w-3.5 shrink-0 text-[#B89B5E]" aria-hidden="true" />
-              <span>
-                {lang === 'fr'
-                  ? 'Aperçu éditorial : ces exemples illustrent le format d’affichage en attendant la publication d’avis clients signés et vérifiés par PROLUXIA.'
-                  : 'Editorial preview: illustrative templates shown until signed, verified client testimonials are published by PROLUXIA.'}
-              </span>
-            </div>
-            <span className="border border-[#B89B5E]/50 px-2.5 py-0.5 text-[10px] font-semibold tracking-[0.16em] text-[#B89B5E] uppercase">
-              {lang === 'fr' ? 'Contenu provisoire à remplacer' : 'Placeholder to replace'}
-            </span>
-          </div>
-
-          <div ref={cardRef} className="p-6 sm:p-10 lg:p-12">
+          <div ref={cardRef} className="p-8 sm:p-12 lg:p-16">
             <div className="flex flex-wrap items-center justify-between gap-4">
-              <div className="flex items-center gap-3">
-                <span className="border border-[#B89B5E]/50 px-3 py-1 text-[11px] font-semibold tracking-[0.16em] text-[#B89B5E] uppercase">
-                  {pick(current.serviceLabel)}
+              <div className="flex items-center gap-3 text-[11px] font-medium tracking-[0.18em] uppercase">
+                <span className="text-[#B89B5E]">{pick(current.serviceLabel)}</span>
+                <span aria-hidden="true" className="text-white/30">
+                  ·
                 </span>
-                <span className="text-xs tracking-wider text-white/70 uppercase">
-                  {current.city}
-                </span>
+                <span className="text-white/70">{current.city}</span>
               </div>
 
               <div
@@ -230,7 +212,7 @@ export function TestimonialsSection() {
                 {Array.from({ length: 5 }).map((_, i) => (
                   <Star
                     key={i}
-                    className={`h-4 w-4 ${
+                    className={`h-3.5 w-3.5 ${
                       i < current.rating
                         ? 'fill-[#B89B5E] text-[#B89B5E]'
                         : 'text-white/25'
@@ -238,28 +220,28 @@ export function TestimonialsSection() {
                     aria-hidden="true"
                   />
                 ))}
-                <span className="ml-2 text-xs font-semibold tabular-nums text-white/85">
+                <span className="ml-2 text-xs font-medium tabular-nums text-white/80">
                   {current.rating}.0 / 5
                 </span>
               </div>
             </div>
 
-            <blockquote className="mt-7 max-w-4xl font-display text-2xl leading-[1.35] font-normal text-[#FFFFFF] sm:text-3xl lg:text-[2.1rem]">
-              {pick(current.quote)}
+            <blockquote className="mt-8 max-w-4xl font-display text-2xl leading-[1.35] font-light text-[#FFFFFF] sm:text-3xl lg:text-[2.35rem]">
+              « {pick(current.quote)} »
             </blockquote>
 
-            <div className="mt-8 flex flex-col justify-between gap-6 border-t border-white/12 pt-6 sm:flex-row sm:items-end">
+            <div className="mt-10 flex flex-col justify-between gap-6 border-t border-white/12 pt-6 sm:flex-row sm:items-end">
               <div>
-                <p className="text-sm font-semibold text-[#FFFFFF]">
+                <p className="text-sm font-medium text-[#FFFFFF]">
                   {pick(current.authorLabel)}
                 </p>
-                <p className="mt-1 text-xs text-white/70">
+                <p className="mt-1 text-xs text-white/65">
                   {pick(current.contextLabel)}
                 </p>
               </div>
 
-              <div className="flex items-center gap-3">
-                <span className="text-xs font-semibold tracking-[0.18em] text-[#B89B5E] uppercase tabular-nums">
+              <div className="flex items-center gap-4">
+                <span className="text-xs font-medium tracking-[0.18em] text-[#B89B5E] uppercase tabular-nums">
                   0{activeIndex + 1} / 0{clientTestimonials.length}
                 </span>
                 <div className="flex items-center gap-2">
@@ -272,13 +254,24 @@ export function TestimonialsSection() {
                         onClick={() => setActiveIndex(idx)}
                         aria-label={`${lang === 'fr' ? 'Afficher le témoignage' : 'Show testimonial'} ${idx + 1}`}
                         aria-current={selected ? 'true' : undefined}
-                        className={`h-2 cursor-pointer transition-all ${
-                          selected ? 'w-8 bg-[#B89B5E]' : 'w-3 bg-white/25 hover:bg-white/50'
+                        className={`h-[2px] cursor-pointer transition-all ${
+                          selected ? 'w-8 bg-[#B89B5E]' : 'w-4 bg-white/25 hover:bg-white/50'
                         }`}
                       />
                     );
                   })}
                 </div>
+              </div>
+            </div>
+
+            <div className="mt-6 flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-4 text-[11px] text-white/55">
+              <div className="flex items-center gap-2">
+                <Info className="h-3.5 w-3.5 shrink-0 text-[#B89B5E]" aria-hidden="true" />
+                <span>
+                  {lang === 'fr'
+                    ? 'Contenu provisoire à remplacer : exemples éditoriaux présentés en attendant la publication d’avis clients signés et vérifiés.'
+                    : 'Provisional placeholder to replace: illustrative editorial format pending signed, verified client testimonials.'}
+                </span>
               </div>
             </div>
           </div>

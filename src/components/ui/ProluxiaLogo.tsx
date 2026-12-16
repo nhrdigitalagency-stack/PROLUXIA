@@ -41,7 +41,7 @@ export function ProluxiaLogo({ variant = 'dark', showMark = false }: ProluxiaLog
         </svg>
       )}
       <span
-        className={`font-display text-xl sm:text-[1.65rem] font-medium tracking-[0.28em] uppercase ${textColor}`}
+        className={`font-display text-xl sm:text-[1.7rem] font-normal tracking-[0.32em] uppercase ${textColor}`}
       >
         PROLUXIA
       </span>
